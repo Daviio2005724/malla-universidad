@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mi Malla — Gestor curricular</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <div>
+            <h1>Mi Malla</h1>
+            <p>Organiza tu carrera, registra avances y descubre qué materias puedes cursar.</p>
+        </div><button class="light" id="addCourseTop">＋ Agregar materia</button>
+    </header>
+    <main>
+        <section class="stats">
+            <div class="stat"><small>Materias aprobadas</small><strong id="approvedCount">0</strong></div>
+            <div class="stat"><small>Materias habilitadas</small><strong id="availableCount">0</strong></div>
+            <div class="stat"><small>Materias pendientes</small><strong id="pendingCount">0</strong></div>
+            <div class="stat"><small>Avance de la malla</small><strong id="percent">0%</strong>
+                <div class="progress-wrap">
+                    <div class="progress" id="progress"></div>
+                </div>
+            </div>
+        </section>
+        <div class="toolbar">
+            <div class="left"><input type="search" id="search" placeholder="Buscar materia o código…"><select
+                    id="filter">
+                    <option value="all">Todos los estados</option>
+                    <option value="approved">Aprobadas</option>
+                    <option value="available">Habilitadas</option>
+                    <option value="locked">Bloqueadas</option>
+                    <option value="progress">En curso</option>
+                </select></div>
+            <div class="right"><button class="outline" id="addSemester">＋ Semestre</button><button class="outline"
+                    id="export">Exportar respaldo</button><button class="outline" id="import">Importar
+                    respaldo</button><input type="file" id="importFile" accept="application/json" hidden></div>
+        </div>
+        <div class="settings"><input type="checkbox" id="simultaneous" style="margin:0"><label
+                for="simultaneous">Permitir cursar un correquisito simultáneamente si está marcado “En curso”</label>
+        </div>
+        <div class="legend"><span><i class="dot" style="background:#16845b"></i>Aprobada</span><span><i class="dot"
+                    style="background:#315ee8"></i>Habilitada</span><span><i class="dot"
+                    style="background:#aab1bf"></i>Bloqueada</span><span><i class="dot"
+                    style="background:#d99a32"></i>En curso</span></div>
+        <div class="note"><b>Regla académica:</b> los prerrequisitos deben estar aprobados. Por defecto, los
+            correquisitos también deben estar aprobados; puedes activar la opción de simultaneidad para aceptar un
+            correquisito marcado “En curso”. Ajusta esta regla a la normativa de tu universidad.</div>
+        <div class="semesters" id="semesters"></div>
+        <footer>Los cambios se guardan automáticamente en este navegador. Exporta un respaldo para conservar o trasladar
+            tu malla.</footer>
+    </main>
+    <dialog id="courseDialog">
+        <form class="modal" id="courseForm">
+            <h2 id="dialogTitle">Agregar materia</h2>
+            <div class="form-grid">
+                <label class="field">Nombre de la materia<input name="name" required maxlength="90"
+                        placeholder="Ej. Cálculo diferencial"></label>
+                <label class="field">Código (opcional)<input name="code" maxlength="25" placeholder="MAT-101"></label>
+                <label class="field">Semestre<select name="semester" id="courseSemester"></select></label>
+                <label class="field">Créditos (opcional)<input name="credits" type="number" min="0" max="99"
+                        placeholder="3"></label>
+                <div class="field full">Prerrequisitos — deben estar aprobados<div class="checks" id="prereqChecks">
+                    </div>
+                </div>
+                <div class="field full">Correquisitos — aprobados o simultáneos según la configuración<div
+                        class="checks" id="coreqChecks"></div>
+                </div>
+            </div>
+            <div class="modal-actions"><button type="button" class="outline" id="cancelDialog">Cancelar</button><button
+                    class="primary" type="submit">Guardar materia</button></div>
+        </form>
+    </dialog>
+    <script src="script.js"></script>
+</body>
+
+</html>
